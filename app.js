@@ -19,13 +19,58 @@
     }).slice().sort().reverse();
   }
 
+  function isPageId(id) {
+    return !!(id && window.HOUSE_PAGES && window.HOUSE_PAGES[id]);
+  }
+
   function parseHash() {
     const raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-    if (!raw) return { id: "", section: "" };
+    if (!raw) return { id: "", section: "", page: "" };
     const parts = raw.split("/");
-    if (SECTIONS[parts[0]] && !parts[1]) return { id: "", section: parts[0] };
-    return { id: parts[0], section: parts[1] || "" };
+    if (isPageId(parts[0])) return { id: "", section: parts[1] || "", page: parts[0] };
+    if (SECTIONS[parts[0]] && !parts[1]) return { id: "", section: parts[0], page: "" };
+    return { id: parts[0], section: parts[1] || "", page: "" };
   }
+
+  function buildTabs(activeId) {
+    const tabs = document.createElement("div");
+    tabs.className = "week-tabs";
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Digest weeks and reports");
+    weekList().forEach(function (id) {
+      const week = window.HOUSE_WEEKS[id] || {};
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "week-tab";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", id === activeId ? "true" : "false");
+      btn.setAttribute("aria-controls", "digest");
+      btn.id = "week-tab-" + id;
+      btn.textContent = week.weekLabel || id;
+      btn.addEventListener("click", function () {
+        if ((location.hash || "").replace(/^#/, "") !== id) location.hash = id;
+      });
+      tabs.appendChild(btn);
+    });
+    Object.keys(window.HOUSE_PAGES || {}).forEach(function (id) {
+      const page = window.HOUSE_PAGES[id] || {};
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "week-tab";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", id === activeId ? "true" : "false");
+      btn.setAttribute("aria-controls", "digest");
+      btn.id = "week-tab-" + id;
+      btn.textContent = page.tabLabel || page.title || id;
+      btn.addEventListener("click", function () {
+        if ((location.hash || "").replace(/^#/, "") !== id) location.hash = id;
+      });
+      tabs.appendChild(btn);
+    });
+    return tabs;
+  }
+
+
 
   function renderDigest(data, weekId) {
   const skip = document.querySelector(".skip");
@@ -135,25 +180,7 @@
   const wrap = el("div", "wrap");
   wrap.id = "digest";
 
-  const tabs = el("div", "week-tabs");
-  tabs.setAttribute("role", "tablist");
-  tabs.setAttribute("aria-label", "Digest weeks");
-  weekList().forEach(function (id) {
-    const week = window.HOUSE_WEEKS[id] || {};
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "week-tab";
-    btn.setAttribute("role", "tab");
-    btn.setAttribute("aria-selected", id === weekId ? "true" : "false");
-    btn.setAttribute("aria-controls", "digest");
-    btn.id = "week-tab-" + id;
-    btn.textContent = week.weekLabel || id;
-    btn.addEventListener("click", function () {
-      if ((location.hash || "").replace(/^#/, "") !== id) location.hash = id;
-    });
-    tabs.appendChild(btn);
-  });
-  wrap.appendChild(tabs);
+  wrap.appendChild(buildTabs(weekId));
 
   const head = el("header", "masthead");
   const plate = el("div", "nameplate");
@@ -661,13 +688,172 @@
   app.replaceChildren(wrap);
   }
 
+
+  function renderPremarketFlips(data, pageId) {
+    const skip = document.querySelector(".skip");
+    if (skip) skip.setAttribute("href", "#" + pageId);
+    document.title = data.title;
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text != null && text !== "") node.textContent = text;
+      return node;
+    }
+
+    function sameTabLink(href, label) {
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = label;
+      return a;
+    }
+
+    const wrap = el("div", "wrap");
+    wrap.id = "digest";
+    wrap.appendChild(buildTabs(pageId));
+
+    const head = el("header", "masthead");
+    const plate = el("div", "nameplate");
+    plate.appendChild(el("span", "", "Personal search"));
+    plate.appendChild(el("span", "", data.tabLabel || "Pre-market flips"));
+    head.appendChild(plate);
+    head.appendChild(el("h1", "", data.title));
+    if (data.lede) head.appendChild(el("p", "lede", data.lede));
+    if (data.prepared) head.appendChild(el("p", "prepared", data.prepared));
+    wrap.appendChild(head);
+
+    const reports = el("nav", "nav reports-nav");
+    reports.setAttribute("aria-label", "Reports");
+    const reportList = document.createElement("ul");
+    [
+      ["carfax-deep-dive.html", "2001 Carfax Ave deep dive"],
+      ["crime-comparison.html", "Crime comparison"]
+    ].forEach(function (item) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = item[0];
+      a.textContent = item[1];
+      li.appendChild(a);
+      reportList.appendChild(li);
+    });
+    reports.appendChild(reportList);
+    wrap.appendChild(reports);
+
+    const sectionEl = el("section", "section");
+    sectionEl.id = "premarket-list";
+    sectionEl.appendChild(el("p", "kicker", "Long Beach watch list"));
+    sectionEl.appendChild(el("h2", "", "Pre-market flips"));
+    if (data.intro) sectionEl.appendChild(el("p", "", data.intro));
+
+    const tableWrap = el("div", "table-wrap");
+    const tableEl = document.createElement("table");
+    tableEl.className = "cards";
+    const cap = document.createElement("caption");
+    cap.textContent = data.caption || "Estimates are as of Dec 6, 2026 and are inferred from permits. Prices are rough estimates, not appraisals.";
+    tableEl.appendChild(cap);
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    ["Address", "School", "Est. listing", "Est. beds / baths", "Est. price", "Zillow", "Purchased", "Notes"].forEach(function (header) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = header;
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    (data.homes || []).forEach(function (home) {
+      const tr = document.createElement("tr");
+      if (home.schoolFail) tr.className = "school-fail";
+
+      const addr = document.createElement("td");
+      addr.dataset.label = "Address";
+      if (home.zillow) addr.appendChild(sameTabLink(home.zillow, home.address));
+      else addr.textContent = home.address || "n/a";
+      tr.appendChild(addr);
+
+      const school = document.createElement("td");
+      school.dataset.label = "School";
+      school.appendChild(document.createTextNode(home.school || "n/a"));
+      if (home.schoolFail) {
+        school.appendChild(document.createTextNode(" "));
+        school.appendChild(el("span", "badge warn", "Fails school rule"));
+      }
+      tr.appendChild(school);
+
+      const listing = document.createElement("td");
+      listing.dataset.label = "Est. listing";
+      listing.textContent = home.listing || "n/a";
+      tr.appendChild(listing);
+
+      const beds = document.createElement("td");
+      beds.dataset.label = "Est. beds / baths";
+      const bedsLine = el("div", "", home.bedsBaths || "n/a");
+      beds.appendChild(bedsLine);
+      if (home.confidence) beds.appendChild(el("div", "muted", home.confidence));
+      tr.appendChild(beds);
+
+      const price = document.createElement("td");
+      price.dataset.label = "Est. price";
+      price.appendChild(document.createTextNode(home.estPrice || "n/a"));
+      if (home.priceOverCap) {
+        price.appendChild(document.createTextNode(" "));
+        price.appendChild(el("span", "badge warn", "Above $1.5M cap"));
+      }
+      tr.appendChild(price);
+
+      const zillow = document.createElement("td");
+      zillow.dataset.label = "Zillow";
+      if (home.zillow) zillow.appendChild(sameTabLink(home.zillow, "Zillow"));
+      else zillow.textContent = "n/a";
+      tr.appendChild(zillow);
+
+      const purchased = document.createElement("td");
+      purchased.dataset.label = "Purchased";
+      purchased.textContent = home.purchased || "n/a";
+      tr.appendChild(purchased);
+
+      const note = document.createElement("td");
+      note.dataset.label = "Notes";
+      note.textContent = home.note || "n/a";
+      tr.appendChild(note);
+
+      tbody.appendChild(tr);
+    });
+    tableEl.appendChild(tbody);
+    tableWrap.appendChild(tableEl);
+    sectionEl.appendChild(tableWrap);
+    wrap.appendChild(sectionEl);
+
+    const foot = el("footer", "criteria");
+    foot.appendChild(el("p", "colophon", "Personal watch list. Permit descriptions, listing dates, and bed and bath counts can change. Confirm schools, permits, and yards before acting. This site does not use tracking or a build step. Weekly digests stay on their own tabs."));
+    wrap.appendChild(foot);
+
+    app.replaceChildren(wrap);
+  }
+
   function showFromHash() {
     const weeks = weekList();
+    const parsed = parseHash();
+    if (parsed.page && isPageId(parsed.page)) {
+      if (currentId !== parsed.page) {
+        currentId = parsed.page;
+        renderPremarketFlips(window.HOUSE_PAGES[parsed.page], parsed.page);
+      }
+      if (parsed.section) {
+        const scrollPage = function () {
+          const node = document.getElementById(parsed.section);
+          if (node) node.scrollIntoView({ block: "start", behavior: "auto" });
+        };
+        requestAnimationFrame(scrollPage);
+        setTimeout(scrollPage, 50);
+      }
+      return;
+    }
     if (!weeks.length) {
       app.textContent = "No digests are listed.";
       return;
     }
-    const parsed = parseHash();
     const id = weeks.indexOf(parsed.id) >= 0 ? parsed.id : weeks[0];
     if (parsed.id !== id) {
       history.replaceState(null, "", "#" + id + (parsed.section ? "/" + parsed.section : ""));

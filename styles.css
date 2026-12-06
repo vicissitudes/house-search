@@ -272,6 +272,8 @@ td {
 tr:last-child td { border-bottom: 0; }
 
 tbody tr:hover td { background: #f7f2e9; }
+tbody tr.school-fail td { background: var(--warn-bg); }
+tbody tr.school-fail:hover td { background: #f3e6c8; }
 
 .num, .beds, .commute, .factor, .total {
   font-variant-numeric: tabular-nums;

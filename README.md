@@ -54,3 +54,7 @@ The tab label is `weekLabel`. Tabs are ordered newest first. `#YYYY-MM-DD` opens
 
 Top 10 with weighted scores (interior 35%, space 25%, commute 20%, school 20%) and the gated-HOA penalty, the status callout, other qualifying homes with an area filter, an ADU column, and a score, new listings, price changes and corrections, near-misses, open questions, the school caveat, and the buyer criteria.
 
+## Pre-market flips
+
+A standing tab, not a weekly digest, lives at `#premarket-flips`. It is loaded from `pages/premarket-flips.js` and listed beside the week tabs. Weekly files under `weeks/` are not edited when this tab is updated.
+
