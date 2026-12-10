@@ -753,7 +753,7 @@
     tableEl.appendChild(cap);
     const thead = document.createElement("thead");
     const headRow = document.createElement("tr");
-    ["Address", "School", "Est. listing", "Est. beds / baths", "Est. price", "Zillow", "Purchased", "Notes"].forEach(function (header) {
+    ["Address", "Neighborhood", "School", "Est. listing", "Est. beds / baths", "Est. price", "Flags", "Purchased", "Notes"].forEach(function (header) {
       const th = document.createElement("th");
       th.scope = "col";
       th.textContent = header;
@@ -771,6 +771,11 @@
       if (home.zillow) addr.appendChild(sameTabLink(home.zillow, home.address));
       else addr.textContent = home.address || "n/a";
       tr.appendChild(addr);
+
+      const nbhd = document.createElement("td");
+      nbhd.dataset.label = "Neighborhood";
+      nbhd.textContent = home.neighborhood || "n/a";
+      tr.appendChild(nbhd);
 
       const school = document.createElement("td");
       school.dataset.label = "School";
@@ -802,11 +807,15 @@
       }
       tr.appendChild(price);
 
-      const zillow = document.createElement("td");
-      zillow.dataset.label = "Zillow";
-      if (home.zillow) zillow.appendChild(sameTabLink(home.zillow, "Zillow"));
-      else zillow.textContent = "n/a";
-      tr.appendChild(zillow);
+      const flags = document.createElement("td");
+      flags.dataset.label = "Flags";
+      if (home.flags && home.flags.length) {
+        home.flags.forEach(function (f) {
+          const bad = /^(Busy street|Fails|May price)/.test(f);
+          flags.appendChild(el("div", bad ? "badge warn" : "muted", f));
+        });
+      } else flags.textContent = "None";
+      tr.appendChild(flags);
 
       const purchased = document.createElement("td");
       purchased.dataset.label = "Purchased";
