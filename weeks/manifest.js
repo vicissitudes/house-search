@@ -6,7 +6,8 @@ window.HOUSE_MANIFEST = [
   "2026-11-21",
   "2026-11-28",
   "2026-12-05",
-  "2026-12-10"
+  "2026-12-10",
+  "2026-12-13"
 ];
 
 window.HOUSE_MANIFEST.forEach(function (id) {
