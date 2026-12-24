@@ -1,5 +1,5 @@
 /* Pre-market flip watch for Long Beach.
-   Estimates are as of Dec 6, 2026 and are inferred from permits.
+   Estimates are as of Dec 24, 2026 and are inferred from permits.
    Official elementary assignments are from the LBUSD School Finder (Dec 6, 2026).
    Sort is soonest estimated listing first.
 */
@@ -9,8 +9,8 @@ window.HOUSE_PAGES["premarket-flips"] = {
   "tabLabel": "Pre-market flips",
   "title": "Pre-market flips — Long Beach",
   "lede": "Single-family homes in Long Beach bought in 2026 that now have remodel, addition, or rebuild permits. These were compiled as not yet listed, like 2001 Carfax Ave before it came to market.",
-  "prepared": "Refreshed Dec 17, 2026 (Pacific, America/Los_Angeles): new T1F investor purchases, LA County parcel sales through Nov 20, a full permit re-check of every address plus 3360 Kallin Ave, and listing status for each. Added the watched home 3360 Kallin Ave and new candidate 2347 Josie Ave. Earlier: Dec 10 refresh; official LBUSD school assignments and bath-permit checks on Dec 6, 2026.",
-  "caption": "Estimates are as of Dec 17, 2026 and are inferred from permits. Prices are rough estimates, not appraisals. The address links to its Zillow page. Neighborhoods are approximate unless a listing gave one. Within each listing window, homes on quiet streets rank above homes on busy streets.",
+  "prepared": "Refreshed Dec 24, 2026 (Pacific, America/Los_Angeles): new T1F investor purchases, LA County parcel sales through Nov 25, a full permit re-check of every address plus 3360 Kallin Ave and 4423 Elm Ave, and listing status for each. No new candidate. Permit status changes at 2608 Josie Ave, 3121 N Los Coyotes Diagonal and 5123 E Flagstone St; 5117 E Flagstone St listing status unclear. Earlier: Dec 17 refresh (added the watched home 3360 Kallin Ave and 2347 Josie Ave); Dec 10 refresh; official LBUSD school assignments and bath-permit checks on Dec 6, 2026.",
+  "caption": "Estimates are as of Dec 24, 2026 and are inferred from permits. Prices are rough estimates, not appraisals. The address links to its Zillow page. Neighborhoods are approximate unless a listing gave one. Within each listing window, homes on quiet streets rank above homes on busy streets.",
   "intro": "Twenty addresses are on the list (5117 and 5123 E Flagstone St are listed separately), including the watched home 3360 Kallin Ave, which was listed in Oct–Nov 2026 and taken off the market Nov 30 unsold. Assigned schools are official LBUSD elementary assignments except 5117 E Flagstone St (uses next-door 5123's Carver (8) assignment) and 7013 E El Paseo St, 2347 Josie Ave and 3360 Kallin Ave, which show the nearest or listing school and were not checked in the School Finder. 4347 Tulane Ave is flagged because Twain (6) fails the school rule. Busy-street flags are inferred from street type and are in the Flags column. Listing months are guesses from each purchase date and how far along its permits are. Bed and bath counts combine the likely post-flip reading with the Dec 6 bath-permit check. Confidence is \"stated on permit\" when the permit gives a finished count, \"inferred\" when the finished count is read from the scope, and \"not shown\" when the record does not say.",
   "homes": [
     {
@@ -27,7 +27,7 @@ window.HOUSE_PAGES["premarket-flips"] = {
       "note": "Already listed as of Dec 5, 2026 at $1.23M (Dec 5 digest near-miss: 3/2, no ADU). Permit converts a bedroom to a bath; high confidence for 2 baths. School is Carver (8) from next-door 5123; 5117 itself was not in the School Finder check.",
       "neighborhood": "South of Conant (from the listing)",
       "flags": [
-        "Already listed (15 days on Zillow Dec 17, MLS OC26252328)"
+        "Listed at $1,230,000 (MLS OC26252328); status unclear Dec 24: Zillow shows only the Aug 2026 sale, Xome/Knight Group still show Active"
       ]
     },
     {
@@ -41,12 +41,12 @@ window.HOUSE_PAGES["premarket-flips"] = {
       "priceOverCap": false,
       "zillow": "https://www.zillow.com/homedetails/3360-Kallin-Ave-Long-Beach-CA-90808/21140102_zpid/",
       "purchased": "Dec 15, 2025 · $987,000",
-      "note": "Watched home added by Anish Dec 13, 2026. Flip by the Katie Reid / Reid's Real Estate Group (Keller Williams Pacific Estate) team, same agent and pattern as 6829 E Parapet St. Bought as-is as 3 bd / 2 ba, 1,604 sf. Listed Oct 24, 2026 at $1,500,000 as 4 bd / 3 ba, 2,029 sf with renderings only; removed Nov 14, relisted Nov 28, removed Nov 30, 2026 unsold. Permits BADD333958 (remodel and 425.5 sf addition for a bedroom and bathroom, kitchen/living/dining remodel) and BRMD334803 (bathroom remodel) are both still Issued with no final as of Dec 17, 2026. Attached 2-car garage plus driveway; front and back yard (MLS). Off Wardlow Rd and Studebaker Rd, on a residential street (OSM). Commute about 27 min to Hawthorne (OSRM free-flow, Dec 17). Zillow shows only the Dec 2025 sale; Homefinder shows Off Market with the Nov 30 removal.",
+      "note": "Watched home added by Anish Dec 13, 2026. Flip by the Katie Reid / Reid's Real Estate Group (Keller Williams Pacific Estate) team, same agent and pattern as 6829 E Parapet St. Bought as-is as 3 bd / 2 ba, 1,604 sf. Listed Oct 24, 2026 at $1,500,000 as 4 bd / 3 ba, 2,029 sf with renderings only; removed Nov 14, relisted Nov 28, removed Nov 30, 2026 unsold. Permits BADD333958 (remodel and 425.5 sf addition for a bedroom and bathroom, kitchen/living/dining remodel) and BRMD334803 (bathroom remodel) are both still Issued with no final as of Dec 24, 2026. Attached 2-car garage plus driveway; front and back yard (MLS). Off Wardlow Rd and Studebaker Rd, on a residential street (OSM). Commute about 27 min to Hawthorne (OSRM free-flow, Dec 17). Zillow shows only the Dec 2025 sale; Homefinder shows Off Market with the Nov 30 removal.",
       "neighborhood": "Carson Park / Rancho Estates (listing labels)",
       "flags": [
         "Watched home (added Dec 13)",
         "Listed Oct–Nov 2026, removed Nov 30 unsold; off market",
-        "Permits still Issued, no final (Dec 17)",
+        "Permits still Issued, no final (Dec 24)",
         "Renderings only; finishes unverified",
         "At $1.5M cap (last list price)"
       ]
@@ -106,16 +106,17 @@ window.HOUSE_PAGES["premarket-flips"] = {
       "school": "Carver (8)",
       "schoolFail": false,
       "listing": "Jan–Mar 2027",
-      "bedsBaths": "3 bd / baths not shown + 1 bd / 1 ba ADU",
+      "bedsBaths": "3 bd / baths not shown + ADU (beds/baths no longer stated)",
       "confidence": "not shown",
       "estPrice": "$1.10M–$1.25M",
       "priceOverCap": false,
       "zillow": "https://www.zillow.com/homedetails/5123-E-Flagstone-St-Long-Beach-CA-90808/21189289_zpid/",
       "purchased": "Apr 16, 2026 · $660,000",
-      "note": "The ADU (1/1, from the detached garage) is stated on the permit. The main-house addition is a master bedroom with no bath mentioned, so the main bath count is not shown. Fails the garage rule.",
+      "note": "The ADU permit previously said the detached garage would be converted with a 162 sf addition to a 534 sf ADU (1 bedroom and 1 bathroom). As of the Dec 24 check it reads 'ADU: Convert 372 sf existing detached garage with no added SQFT', still Issued. Inferred: a straight garage conversion, so it still fails the garage rule. The main-house addition is a master bedroom with no bath mentioned, so the main bath count is not shown. Not listed as of Dec 24 (Zillow shows only the April 2026 sale).",
       "neighborhood": "South of Conant (approximate)",
       "flags": [
-        "Fails garage rule"
+        "Fails garage rule",
+        "ADU permit BRMD337502 scope text changed to 'no added SQFT' (Dec 24 check)"
       ]
     },
     {
@@ -268,13 +269,12 @@ window.HOUSE_PAGES["premarket-flips"] = {
       "zillow": "https://www.zillow.com/homedetails/2347-Josie-Ave-Long-Beach-CA-90815/21207904_zpid/",
       "purchased": "Dec 3, 2026 · $1,025,000 (MLS sale)",
       "flags": [
-        "New this week",
         "Cash investor (T1F)",
         "Fails 3+ bath rule as permitted",
         "Residential street; 405 freeway ~295 m away (inferred noise)",
         "2-car garage (listing)"
       ],
-      "note": "New this week. T1F lists the buyer as Active Real Estate Investments Inc, cash, Dec 3, 2026, $1.0M; the same buyer as 5403 E Daggett and 7013 E El Paseo. Bought via MLS OC26212099 (listed Nov 15 at $1,050,000, sold Dec 3 at $1,025,000, buyer agent Active Brokerage), so it was never off-market. Original 3 bd / 2 ba, 1,538 sf, built 1952, 5,720 sf lot, 2-car garage, front and back yard (listing). Permit BADD346670 (Issued Dec 11, 2026) and BRMD346668 (under review): remodel kitchen, laundry and 2 bathrooms, replace sewer and drain lines, tankless, windows, rewire, 'building living room pass thru', rear trellis. No bath or bedroom is being added, so it likely stays 3/2 (inferred). Not listed as of Dec 17 (Zillow shows only the Dec 3 sale)."
+      "note": "Added Dec 17. T1F lists the buyer as Active Real Estate Investments Inc, cash, Dec 3, 2026, $1.0M; the same buyer as 5403 E Daggett and 7013 E El Paseo. Bought via MLS OC26212099 (listed Nov 15 at $1,050,000, sold Dec 3 at $1,025,000, buyer agent Active Brokerage), so it was never off-market. Original 3 bd / 2 ba, 1,538 sf, built 1952, 5,720 sf lot, 2-car garage, front and back yard (listing). Permit BADD346670 (Issued Dec 11, 2026) and BRMD346668 (under review): remodel kitchen, laundry and 2 bathrooms, replace sewer and drain lines, tankless, windows, rewire, 'building living room pass thru', rear trellis. No bath or bedroom is being added, so it likely stays 3/2 (inferred). Not listed as of Dec 17 (Zillow shows only the Dec 3 sale)."
     },
     {
       "address": "2735 Ostrom Ave, Long Beach 90815",
@@ -304,10 +304,11 @@ window.HOUSE_PAGES["premarket-flips"] = {
       "priceOverCap": false,
       "zillow": "https://www.zillow.com/homedetails/2608-Josie-Ave-Long-Beach-CA-90815/21208323_zpid/",
       "purchased": "Oct 1, 2026 · $810,000",
-      "note": "Fails the 3+ bath rule as permitted (1,759 sf). The permit is not issued yet and could change.",
+      "note": "Fails the 3+ bath rule as permitted (1,759 sf, 4 bd / 2 ba stated on permit). Addition permit BADD346193 went from review to Issued (Plan Review status date Dec 23, 2026). Not listed as of Dec 24 (Zillow shows only the Oct 2026 sale).",
       "neighborhood": "Plaza South of Spring (MLS area label, approximate)",
       "flags": [
-        "Fails 3+ bath rule as permitted"
+        "Fails 3+ bath rule as permitted",
+        "Addition permit BADD346193 issued Dec 23, 2026"
       ]
     },
     {
@@ -356,10 +357,11 @@ window.HOUSE_PAGES["premarket-flips"] = {
       "priceOverCap": false,
       "zillow": "https://www.zillow.com/homedetails/3121-N-Los-Coyotes-Diagonal-Long-Beach-CA-90808/21191024_zpid/",
       "purchased": "Sep 28, 2026 · $845,000",
-      "note": "Rebuild to 1,798 sf with a 2-car garage. The permit states square footage only. On a busy street. Henry (7) just passes the school rule. Same buyer as 2608 Josie Ave (La Tierra LLC).",
+      "note": "Rebuild to 1,798 sf with a 2-car garage. The permit states square footage only. On a busy street. Henry (7) just passes the school rule. Same buyer as 2608 Josie Ave (La Tierra LLC). Rebuild permit BNEW344249 went from review to Issued (Plan Review status date Dec 18, 2026). Not listed as of Dec 24.",
       "neighborhood": "Lakewood Plaza / Plaza North of Spring (approximate)",
       "flags": [
-        "Busy street: Los Coyotes Diagonal"
+        "Busy street: Los Coyotes Diagonal",
+        "Rebuild permit BNEW344249 issued Dec 18, 2026"
       ]
     }
   ]
